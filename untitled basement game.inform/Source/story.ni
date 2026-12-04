@@ -8,44 +8,59 @@ The carrying capacity of the player is 1.
 
 The can't exceed carrying capacity rule response (A) is "One thing you've learned from your time dealing with monsters that want to eat your face is that people who lumber around with both hands full are almost always the first to get dragged screaming into something's fanged maw. Drop [the random carried thing] before you go burdening yourself with anything else."
 
+The parser error internal rule response (E) is "Either that isn't here, or it's not relevant to defeating the monster."
+
 The description of the player is "You're apparently what passes in these parts for a professional monster hunter, which is not news that would fill your mother with joy if she were still around to hear about it."
 
 Before doing something:
 	if the current action is going or waiting or looking or taking inventory or examining or showing something to someone or taking or dropping or inserting something into something or attacking something with something or shooting something with something:
 		continue the action;
-	Say "This is a limited parser game. You can move around using commands like NORTH or N, you can LOOK or take INVENTORY, you can EXAMINE things, TAKE them and DROP them again. You can SHOW things to Annie and PUT them in the furnace if you think they're secretly monster eggs in disguise. And hopefully you won't need to ATTACK any monsters.";
+	Say "This is a limited parser game. You can move around using commands like NORTH or N, you can LOOK or take INVENTORY, you can EXAMINE things, TAKE them and DROP them again. You can SHOW things to Annie and PUT them in the furnace if you think they're secretly monster eggs in disguise. [if the fight is on]And when it comes to it, you can ATTACK any monsters that make an appearance[otherwise]And hopefully you won't need to ATTACK any monsters[end if].";
 	stop the action.
 
-A thing can be mundane or evil. A thing is usually mundane. A thing can be dangerous. A thing is usually not dangerous. A thing has some text called the revelation.
+To decide whether the fight is on:
+	If the flying menace is not nowhere, decide yes;
+	If the flying menace is defeated, decide yes;
+	Decide no.
+
+To decide whether Paul is your brother:
+	If the gelatinous mass is defeated:
+		Decide no;
+	Decide yes.
+
+A thing can be mundane or evil. A thing is usually mundane. A thing can be dangerous. A thing is usually not dangerous. A thing can be suspicious. A thing is usually not suspicious. A dangerous thing is usually suspicious. An evil thing is usually suspicious. A thing has some text called the revelation.
 
 A thing can be examined or unexamined. A thing is usually unexamined. Carry out examining something: now the noun is examined; continue the action.
 
 A thing can be compared or uncompared. A thing is usually uncompared.
 
-Foot of stairs is a room. It is down from Top of Stairs. "You're at the foot of the stairs that lead down from the house proper. The basement is gloomy, but as well as the stairs leading up, there is a doorway in the southwest corner leading to a storage area and one to the south leading to the room with the furnace. A narrow crawlspace opens low down in the east wall."
+Foot of stairs is a room. It is down from Top of stairs. "You're at the foot of the stairs that lead down from the house proper. The basement is gloomy, but as well as the stairs leading up, there is a doorway in the southwest corner leading to a storage area and one to the south leading to the room with the furnace. A narrow crawlspace opens low down in the east wall."
 
-Top of Stairs is a room. "There's a sort of wooden platform here above the basement proper. The door back into the house is in the north wall."
+Top of stairs is a room. "There's a sort of wooden platform here above the basement proper. The door back into the house is in the north wall."
 
-Before going north from Top of Stairs:
-	Say "Paul has got things covered out there - or at least, you hope he has, because once again you just have to hope he does his job right or you're both going to be devoured."
+Instead of going north in Top of stairs:
+	If Paul is your brother:
+		Say "Paul has got things covered out there - or at least, you hope he has, because once again you just have to hope he does his job right or you're both going to be devoured.";
+	Otherwise:
+		Say "You need to end things down here first."
 
-Storage Area is a room. It is southwest of Foot of Stairs. "This is a dark, claustrophobic room densely packed with cheap shelving units. The basement staircase is back to the northeast and a doorway to the east leads to the furnace."
+Storage area is a room. It is southwest of Foot of stairs. "This is a dark, claustrophobic room densely packed with cheap shelving units. The basement staircase is back to the northeast and a doorway to the east leads to the furnace."
 
-Crawlspace is a room. It is east of Foot of Stairs. "You're hunched in a low space adjoining the basement proper, which lies back to the west. You have to contort yourself to avoid banging your face into pipes and ductwork. One time when you were kids, Paul tried to hide in here and got himself stuck between two pipes, and your dad had to crawl in here to haul him out."
+Crawlspace is a room. It is east of Foot of stairs. "You're hunched in a low space adjoining the basement proper, which lies back to the west. You have to contort yourself to avoid banging your face into pipes and ductwork. One time when you were kids, Paul tried to hide in here and got himself stuck between two pipes, and your dad had to crawl in here to haul him out[unless Paul is your brother]. Or at least, that's what you recalled until a few minutes ago[end if]."
 
 Furnace Room is a room. It is south from Foot of Stairs and east from Storage Area. "This is a big square room whose only purpose, pretty much, is to house the furnace which [if the furnace is in Furnace Room]stands[else]used to stand[end if] in its centre. Doorways open to the north and west."
 
-A super soaker is a dangerous thing in Storage Area. "A bright green plastic super soaker sits on one of the shelves." The description is "This is a bright green plastic water pistol, except 'pistol' is the wrong word because it's actually some kind of overengineered monstrosity that sprays out its contents with the force of a jackhammer. It's filled with an evil-smelling energy drink from the local discount supermarket which Paul claimed would drive away demons." The revelation is "'You told me that it's for driving away demons,' says Annie. 'Is it still full of that awful orange drink?'[paragraph break]'Don't knock it until you've tried it,' you say.[paragraph break]'I did try it,' says Annie, 'and I couldn't pee for three days.'".
+A super soaker is a dangerous thing in Storage Area. "A bright green plastic super soaker sits on one of the shelves." The description is "This is a bright green plastic water pistol, except 'pistol' is the wrong word because it's actually some kind of overengineered monstrosity that sprays out its contents with the force of a jackhammer. It's filled with an evil-smelling energy drink from the local discount supermarket[if Paul is your brother] which Paul claimed would drive away demons[end if]." The revelation is "'You told me that it's for driving away demons,' says Annie. 'Is it still full of that awful orange drink?'[paragraph break]'Don't knock it until you've tried it,' you say.[paragraph break]'I did try it,' says Annie, 'and I couldn't pee for three days.'".
 
 An axe is a dangerous thing in Furnace Room. The description is "A fire axe is a thing, right? This must be a fire axe. Why else would someone leave it sitting next to the furnace?" The revelation is "'I told you that you don't need a fire axe,' says Annie. 'That's for getting into burning buildings. But you keep leaving it lying around down here anyway.'".
 
 A cattle prod is a dangerous thing in Crawlspace. "Nestled underneath some ducting is an electric cattle prod." The description is "You bought this from a Korean shopping site of dubious repute. It came disassembled and the accompanying instructions just came up with a skull and crossbones when you put them into an online translator." The revelation is "'I still don't think that thing is safe,' says Annie. 'How many times did you shock yourself while you were trying to screw it together?'[paragraph break]'It would have been fine if it screwed in clockwise like everything else on earth,' you mutter, wincing at the memory.".
 
-A creepy doll is a thing in Storage Area. "Pride of place is given to a grinning, child-size Victorian doll." The description is "This was a memento from one of your early monster-hunting cases. The owner called you and Paul in insisting that the doll was haunted. It turned out that the guy had murdered his mother-in-law and her ghost was haunting his air conditioning unit. The case ended with the whole house going up in flames; ironic that the doll was one of the few things saved from the blaze." The revelation is "'You told me that that came from one of your first cases,' says Annie. 'The guy with the supposedly haunted AC, right?'[paragraph break]'It was genuinely haunted,' you say.".
+A creepy doll is a suspicious thing in Storage Area. "Pride of place is given to a grinning, child-size Victorian doll." The description is "This was a memento from one of your early monster-hunting cases. The owner called you [if Paul is your brother]and Paul [end if]in insisting that the doll was haunted. It turned out that the guy had murdered his mother-in-law and her ghost was haunting his air conditioning unit. The case ended with the whole house going up in flames; ironic that the doll was one of the few things saved from the blaze." The revelation is "'You told me that that came from one of your first cases,' says Annie. 'The guy with the supposedly haunted AC, right?'[paragraph break]'It was genuinely haunted,' you say.".
 
-A music box is a thing in Furnace Room. "A music box sits discarded in the corner." The description is "This belonged to your and Paul's grandmother, and there's nothing supernatural or sinister about it, but there's a bent tine inside it somewhere that means that the third note in every bar is sharp by just enough to set your teeth on edge." The revelation is "'I still think you should be taking better care of your grandma's stuff', says Annie. 'I don't think it's as out of tune as you keep claiming.'[paragraph break]'Once you hear it, you can't unhear it,' you say, shaking your head.".
+A music box is a suspicious thing in Furnace Room. "A music box sits discarded in the corner." The description is "This belonged to your [if Paul is your brother]and Paul's [end if]grandmother, and there's nothing supernatural or sinister about it, but there's a bent tine inside it somewhere that means that the third note in every bar is sharp by just enough to set your teeth on edge." The revelation is "'I still think you should be taking better care of your grandma's stuff', says Annie. 'I don't think it's as out of tune as you keep claiming.'[paragraph break]'Once you hear it, you can't unhear it,' you say, shaking your head.".
 
-A sack of potatoes is a thing in Foot of Stairs. The description is "It's a regular sack which, as far as you remember, contains potatoes. You haven't been able to check for a long time because the neck of the sack is tied tight with some kind of twine that leaves your hands raw and bleeding every time you try to work it loose." The revelation is "'You told me you got a bulk deal on potatoes at the farmer's market,' says Annie. 'But I don't understand why you bought them when you don't even know how to cook.'".
+A sack of potatoes is a suspicious thing in Foot of Stairs. The description is "It's a regular sack which, as far as you remember, contains potatoes. You haven't been able to check for a long time because the neck of the sack is tied tight with some kind of twine that leaves your hands raw and bleeding every time you try to work it loose." The revelation is "'You told me you got a bulk deal on potatoes at the farmer's market,' says Annie. 'But I don't understand why you bought them when you don't even know how to cook.'".
 
 A briefcase is an evil thing in Crawlspace. "A briefcase sits in the middle of the floor." The description is "You originally bought this as an accessory for a fancy dress costume. Since you found yourself involved with the supernatural on a regular basis, you've had to use it occasionally for carrying around occult tomes too sinister-looking to be borne openly." The revelation is "'I bought that for you as a present,' says Annie. 'The one time you were dallying with giving up on the monster-hunting gig and getting a boring job in an office. And yet you've never even used it,' she adds, accusingly.". Understand "case" as the briefcase.
 
@@ -77,7 +92,7 @@ Paul-tentacles is a Paul-monster. "The monster that you thought of as Paul lurch
 
 Paul-gelatinous is a Paul-monster. "The Paul monster has spread out into a fleshy, goopy mass which mostly fills the room, only his head bearing any resemblance to its original form." The description is "Paul's head, with spikes still sticking out of his temples, is floating atop the fleshy mass and laughing hysterically." Understand "ooze" or "mass" or "flesh" or "fleshy" or "head" as Paul-gelatinous.
 
-Paul-flying is a Paul-monster. "The mangled remains of Paul's head flit around the room on bloody, tattered wings." The description is "The spikes are still protruding from his forehead, but now his ears have ripped themselves apart to unfold into ragged, skeletal wings which beat unevenly as the head flaps around the room. In short, Paul has seen better days." Understand "vortex" as Paul-flying.
+Paul-flying is a Paul-monster. "The mangled remains of Paul's head flit around the room on bloody, tattered wings." The description is "The spikes are still protruding from his forehead, but now his ears have ripped themselves apart to unfold into ragged, skeletal wings which beat unevenly as the head flaps around the room. In short, Paul has seen better days." Understand "vortex" or "head" or "wings" as Paul-flying.
 
 To end the game in death:
 	End the story saying "You have died".
@@ -94,6 +109,10 @@ Before looking when the location is Foot of Stairs:
 Every turn when the gelatinous mass is undefeated and a random chance of 1 in 4 succeeds:
 	Say "[one of]You hear Paul's footsteps upstairs[or]You hear noises from Paul moving around upstairs[or]You hear a floorboard creak[or]You hear Paul opening and then closing a door, somewhere above[or]You hear a crash, and then the muffled sounds of Paul swearing[as decreasingly likely outcomes]."
 
+United-with-Annie is a truth state that varies. United-with-Annie is initially true.
+
+Monster-rampaging is a truth state that varies. Monster-rampaging is initially false.
+
 Every turn:
 	If a monster is not nowhere:
 		If Annie is not in the location:
@@ -101,13 +120,99 @@ Every turn:
 			say "Annie follows you.";
 	Otherwise:
 		Let D be the location of Annie;
-		If the player does not carry an uncompared thing or Annie is not in the location:
+		If (the player does not carry an uncompared thing and united-with-Annie is true) or Annie is not in the location:
 			Now D is a random room;
 		If the player carries a compared evil thing:
 			Now D is Furnace Room;
 		If D is not the location of Annie:
 			Let the way be the best route from the location of Annie to D;
-			Try Annie going the way.
+			Try Annie going the way;
+		Otherwise:
+			If united-with-Annie is true:
+				Narrate Annie business in the location;
+	If Annie is in the location:
+		Now united-with-Annie is true;
+	Otherwise:
+		Now united-with-Annie is false;
+	If a monster is not nowhere:
+		Now monster-rampaging is true;
+	Otherwise:
+		Now monster-rampaging is false.
+
+Report Annie going:
+	If the location is the room gone to:
+		Let the way be the opposite of the noun;
+		Narrate Annie arriving in the location from the way;
+	If the location is the room gone from:
+		Narrate Annie leaving the location to the noun;
+	Rule succeeds.
+
+To narrate Annie arriving in (R - a room) from (D - a direction):
+	Say "Annie appears from the doorway to [the D].";
+
+To narrate Annie arriving in (R - Top of stairs) from (D - down):
+	Say "Annie hurries up the stairs to join you.";
+
+To narrate Annie arriving in (R - Foot of stairs) from (D - up):
+	Say "Annie comes down the stairs.";
+
+To narrate Annie arriving in (R - Foot of stairs) from (D - east):
+	Say "Annie extricates herself from the crawlspace.";
+
+To narrate Annie arriving in (R - Storage area) from (D - northeast):
+	Say "Annie enters from the area to the northeast, briefly blocking out the meagre light filtering in through the doorway.";
+
+To narrate Annie arriving in (R - Crawlspace) from (D - west):
+	Say "Annie squeezes herself into the crawlspace with you.";
+
+To narrate Annie arriving in (R - Furnace room) from (D - north):
+	Say "Annie comes in from the area to the north.";
+
+To narrate Annie leaving (R - a room) to (D - a direction):
+	Say "Annie goes [D].";
+
+To narrate Annie leaving (R - Top of stairs) to (D - down):
+	Say "Annie takes a final glance around the area and then quickly disappears down the stairs.";
+
+To narrate Annie leaving (R - Foot of stairs) to (D - up):
+	Say "Annie peers upwards for a second and then sets off up the stairs.";
+
+To narrate Annie leaving (R - Foot of stairs) to (D - east):
+	Say "Annie [one of]stoops down for a second to peer into the crawlspace to the east as if something has caught her eye, and then crawls inside and out of sight[or]hunches over and squeezes herself into the crawlspace[stopping].";
+
+To narrate Annie leaving (R - Foot of stairs) to (D - southwest):
+	Say "Annie hurries anxiously through the doorway to the southwest.";
+
+To narrate Annie leaving (R - Foot of stairs) to (D - south):
+	Say "Annie hurries south, towards the furnace.";
+
+To narrate Annie leaving (R - Storage area) to (D - northeast):
+	Say "Annie disappears through the door to the northeast, looking thoughtful.";
+
+To narrate Annie leaving (R - Storage area) to (D - east):
+	Say "Annie hurries east, towards the furnace.";
+
+To narrate Annie leaving (R - Crawlspace) to (D - west):
+	Say "Annie wriggles out of the crawlspace, back into the more open area to the west.";
+
+To narrate Annie leaving (R - Furnace room) to (D - north):
+	Say "Annie heads back through the door to the north, towards the stairs.";
+
+To narrate Annie leaving (R - Furnace room) to (D - west):
+	Say "Annie disappears through the darkened doorway to the west.";
+
+To narrate Annie business in (R - a room):
+	If a compared evil thing is not nowhere:
+		Rule succeeds;
+	If monster-rampaging is true:
+		Rule succeeds;
+	Let the puzzle be nothing;
+	If a random chance of 1 in 3 succeeds:
+		Let the puzzle be a random uncompared suspicious thing enclosed by the location;
+	If the puzzle is nothing:
+		Say "Annie [one of]looks around the room[or]seems lost in thought for a second[or]cocks her head as if trying to make out a noise[or]stoops down to look at something[at random].";
+	Otherwise:
+		Say "Annie [one of]peers at[or]stares at[or]frowns at[or]nods towards[or]reaches hesitantly for[or]looks thoughtfully at[at random] [the puzzle]."
 
 Instead of showing something to Annie when a compared evil thing (called the threat) is not nowhere:
 	say "Annie pushes you away. 'Stop wasting time,' she says with a glare. 'We need to deal with [the threat] first!'".
