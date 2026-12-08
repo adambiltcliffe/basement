@@ -4,9 +4,16 @@ Include Basic Screen Effects by Emily Short.
 
 Use unabbreviated object names.
 
-The carrying capacity of the player is 1.
+The taking action has a thing called the prior burden.
 
-The can't exceed carrying capacity rule response (A) is "One thing you've learned from your time dealing with monsters that want to eat your face is that people who lumber around with both hands full are almost always the first to get dragged screaming into something's fanged maw. Drop [the random carried thing] before you go burdening yourself with anything else."
+Setting action variables for taking:
+	Now the prior burden is a random carried thing.
+
+First carry out taking something:
+	If the prior burden is not nothing, silently try dropping the prior burden.
+	
+Report taking something:
+	If the prior burden is not nothing, say "[first time]One thing you've learned from your time dealing with monsters that want to eat your face is that people who lumber around with both hands full are almost always the first to get dragged screaming into something's fanged maw. [only]You [if a monster is not nowhere]drop [the prior burden] and grab [the noun] instead[otherwise]set down [the prior burden] before picking up [the noun][end if]." instead.
 
 The parser error internal rule response (E) is "Either that isn't here, or it's not relevant to defeating the monster."
 
