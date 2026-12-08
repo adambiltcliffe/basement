@@ -28,7 +28,7 @@ To decide whether Paul is your brother:
 		Decide no;
 	Decide yes.
 
-A thing can be mundane or evil. A thing is usually mundane. A thing can be dangerous. A thing is usually not dangerous. A thing can be suspicious. A thing is usually not suspicious. A dangerous thing is usually suspicious. An evil thing is usually suspicious. A thing has some text called the revelation.
+A thing can be mundane or evil. A thing is usually mundane. A thing can be dangerous. A thing is usually not dangerous. A thing can be suspicious. A thing is usually not suspicious. A dangerous thing is usually suspicious. An evil thing is usually suspicious. A thing has some text called the revelation. A thing can be irrelevant.
 
 A thing can be examined or unexamined. A thing is usually unexamined. Carry out examining something: now the noun is examined; continue the action.
 
@@ -44,9 +44,17 @@ Instead of going north in Top of stairs:
 	Otherwise:
 		Say "You need to end things down here first."
 
+In Top of stairs is a scenery thing called the door back into the house. The description of the door back into the house is "It's closed, and unfortunately needs to stay that way until this is over."
+
+The staircase itself is a backdrop. It is irrelevant scenery. It is in Top of stairs and Foot of stairs. Understand "stair" or "stairs" as the staircase itself.
+
 Storage area is a room. It is southwest of Foot of stairs. "This is a dark, claustrophobic room densely packed with cheap shelving units. The basement staircase is back to the northeast and a doorway to the east leads to the furnace."
 
+Some shelves are irrelevant scenery in Storage area. Understand "shelving" or "units" or "shelf" as the shelves.
+
 Crawlspace is a room. It is east of Foot of stairs. "You're hunched in a low space adjoining the basement proper, which lies back to the west. You have to contort yourself to avoid banging your face into pipes and ductwork. One time when you were kids, Paul tried to hide in here and got himself stuck between two pipes, and your dad had to crawl in here to haul him out[unless Paul is your brother]. Or at least, that's what you recalled until a few minutes ago[end if]."
+
+Some pipework is irrelevant scenery in Crawlspace. Understand "pipe" or "pipes" or "duct" or "ducts" or "ductwork" as the pipework.
 
 Furnace Room is a room. It is south from Foot of Stairs and east from Storage Area. "This is a big square room whose only purpose, pretty much, is to house the furnace which [if the furnace is in Furnace Room]stands[else]used to stand[end if] in its centre. Doorways open to the north and west."
 
@@ -68,7 +76,12 @@ A rabbit onesie is an evil thing in Top of Stairs. "An adult-sized rabbit onesie
 
 A remote-controlled car is an evil thing in Foot of Stairs. The description is "This was delivered in error when you were trying to buy a remote-controlled detonator as part of an extremely risky plan for catching a sasquatch. You've never used it." The revelation is "'That was yours from when you were a kid, right?' asks Annie. 'I guess your parents must have stashed it down here after you stopped playing with it?'".
 
+Instead of doing something with irrelevant scenery: 
+	Say "You don't need to pay attention to [the noun] right now."
+
 Annie is a woman in Foot of Stairs. "[Annie locale text]". The description is "Annie is your girlfriend, or maybe your fiancé, except that part is kind of contentious some of the time. She doesn't really appreciate being drawn into your and Paul's monster-hunting escapades, but it happens often enough anyway, and she tolerates it because she loves you. Better not to question why."
+
+Instead of taking Annie: say "Now is not an appropriate time for trying to sweep Annie off her feet, and you'd probably end up hurting one or both of you anyway."
 
 To say Annie locale text:
 	If a monster (called M) is in the location:
@@ -129,7 +142,7 @@ Every turn:
 			Try Annie going the way;
 		Otherwise:
 			If united-with-Annie is true:
-				Narrate Annie business in the location;
+				Narrate Annie business;
 	If Annie is in the location:
 		Now united-with-Annie is true;
 	Otherwise:
@@ -201,18 +214,38 @@ To narrate Annie leaving (R - Furnace room) to (D - north):
 To narrate Annie leaving (R - Furnace room) to (D - west):
 	Say "Annie disappears through the darkened doorway to the west.";
 
-To narrate Annie business in (R - a room):
+To narrate Annie business:
 	If a compared evil thing is not nowhere:
 		Rule succeeds;
 	If monster-rampaging is true:
 		Rule succeeds;
+	If a random chance of 1 in 4 succeeds:
+		Rule succeeds;
+	If a random chance of 1 in 2 succeeds:
+		Narrate Annie business in the location;
+		Rule succeeds;
 	Let the puzzle be nothing;
-	If a random chance of 1 in 3 succeeds:
+	If a random chance of 1 in 2 succeeds:
 		Let the puzzle be a random uncompared suspicious thing enclosed by the location;
 	If the puzzle is nothing:
-		Say "Annie [one of]looks around the room[or]seems lost in thought for a second[or]cocks her head as if trying to make out a noise[or]stoops down to look at something[at random].";
+		Say "Annie [one of]looks around the room[or]seems lost in thought for a second[or]cocks her head as if trying to make out a sound[or]stoops down to look at something[in random order].";
 	Otherwise:
-		Say "Annie [one of]peers at[or]stares at[or]frowns at[or]nods towards[or]reaches hesitantly for[or]looks thoughtfully at[at random] [the puzzle]."
+		Say "Annie [one of]peers at[or]stares at[or]frowns at[or]catches your eye, then inclines her head towards[or]reaches hesitantly for[or]looks thoughtfully at[in random order] [the puzzle]."
+
+To narrate Annie business in (L - top of stairs):
+	Say "Annie [one of]looks down into the gloom below[or]runs her hand down the wall beside the door[or]looks at the door, chewing her lip[in random order]."
+
+To narrate Annie business in (L - foot of stairs):
+	Say "Annie [one of]looks upwards towards the top of the staircase[or]scuffs her foot back and forth in the dirt[or]peers into a corner of the room[or]shivers[in random order]."
+
+To narrate Annie business in (L - crawlspace):
+	Say "Annie [one of]winces as she squeezes herself between some ducts[or]recoils from a hot pipe[or]shifts awkwardly below the low ceiling[in random order]."
+
+To narrate Annie business in (L - storage area):
+	Say "Annie [one of]casts an eye over the shelves[or]stoops down to look under something[or]glances around as if looking for a light switch, but there isn't one[in random order]."
+
+To narrate Annie business in (L - furnace room):
+	Say "Annie [one of]peers into a corner of the room[or]steps hesitantly towards the furnace[or]watches her shadow flickering in the light from the furnace[or]scuffs her foot back and forth in the dirt[in random order]."
 
 Instead of showing something to Annie when a compared evil thing (called the threat) is not nowhere:
 	say "Annie pushes you away. 'Stop wasting time,' she says with a glare. 'We need to deal with [the threat] first!'".
@@ -457,3 +490,9 @@ Carry out attacking Paul-flying with the axe:
 Carry out attacking Paul-flying with the super soaker:
 	say "You draw a bead on the horrible flapping thing as it wobbles unsteadily in the air above you. Muttering a silent apology to the brother you apparently never had, you blast the entire remaining tank of the ghastly orange energy drink right into Paul's laughing face. The laughter turns to enraged screeches, followed by a wail of pain. Trailing sparks, the flying head spirals down to the ground and detonates in an explosion that forces you and Annie to dive to the floor.[paragraph break]Picking herself up, Annie mutters, 'Is that it?'[paragraph break]You nod unsteadily. 'We'd better hope so. We've got some untangling of our memories to do after this, anyway. I'd better start by working out if I even own this house.'";
 	end the story finally saying "You have survived".
+	
+Understand "help" as jumping.
+
+Abouting is an action out of world. Understand "about" or "credits" as abouting.
+
+Carry out abouting: Say "This is Release 2 of Monsters in the Basement by Adam Biltcliffe. The original version was written under a 4-hour development time limit for the La Petite Mort (English language) division of ECTOCOMP 2026, where it placed first among 36 entries. This version adds a small amount of additional text which had to be cut from the original plan for time limit reasons, tweaks some NPC behaviour and adds this ABOUT command.[paragraph break]Thanks to Drew Cook and Tabitha for testing and feedback."
