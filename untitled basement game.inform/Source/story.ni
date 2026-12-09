@@ -17,13 +17,19 @@ Report taking something:
 
 The parser error internal rule response (E) is "Either that isn't here, or it's not relevant to defeating the monster."
 
+The parser error internal rule response (N) is "[limited parser text]".
+
 The description of the player is "You're apparently what passes in these parts for a professional monster hunter, which is not news that would fill your mother with joy if she were still around to hear about it."
 
+To say limited parser text:
+	Say "This is a limited parser game. You can move around using commands like NORTH or N, you can LOOK or take INVENTORY, you can EXAMINE things, TAKE them and DROP them again. You can SHOW things to Annie and PUT them in the furnace if you think they're secretly monster eggs in disguise. [if the fight is on]And when it comes to it, you can ATTACK any monsters that make an appearance[otherwise]And hopefully you won't need to ATTACK any monsters[end if].[run paragraph on]";
+
 Before doing something:
-	if the current action is going or waiting or looking or taking inventory or examining or showing something to someone or taking or dropping or inserting something into something or attacking something with something or shooting something with something:
+	If the current action is going or waiting or looking or taking inventory or examining or showing something to someone or taking or dropping or burning or inserting something into something or vaguely attacking or attacking something with something or vaguely shooting or shooting something with something:
 		continue the action;
-	Say "This is a limited parser game. You can move around using commands like NORTH or N, you can LOOK or take INVENTORY, you can EXAMINE things, TAKE them and DROP them again. You can SHOW things to Annie and PUT them in the furnace if you think they're secretly monster eggs in disguise. [if the fight is on]And when it comes to it, you can ATTACK any monsters that make an appearance[otherwise]And hopefully you won't need to ATTACK any monsters[end if].";
-	stop the action.
+	Say limited parser text;
+	Say paragraph break;
+	Stop the action.
 
 To decide whether the fight is on:
 	If the flying menace is not nowhere, decide yes;
@@ -148,7 +154,7 @@ Every turn:
 			Let the way be the best route from the location of Annie to D;
 			Try Annie going the way;
 		Otherwise:
-			If united-with-Annie is true:
+			If united-with-Annie is true and Annie is in the location:
 				Narrate Annie business;
 	If Annie is in the location:
 		Now united-with-Annie is true;
@@ -290,8 +296,40 @@ To decide what monster is the next monster to emerge:
 	If the flying menace is undefeated, decide on the flying menace;
 	If the tentacled horror is undefeated, decide on the tentacled horror;
 	Decide on the gelatinous mass.
-	
+
+Understand "burn [something]" as burning.
+Understand "incinerate [something]" as burning.
+The block burning rule is not listed in any rulebook.
+Check burning:
+	If the furnace is not in the location, say "You don't have any way to burn [the noun] here." instead;
+	Try inserting the noun into the furnace instead.
+
 Understand nothing as attacking.
+
+Acceptable targets is a rulebook. An acceptable targets rule:
+	If the noun is a compared evil thing, say "[The noun] is definitely bad news, but dumping it in the furnace seems more likely to work than any other way you might have of trying to destroy it." instead;
+	If the noun is not a monster, say "[The noun] isn't the threat right now!" instead;
+
+Vaguely attacking is an action applying to one thing.
+Understand "attack [something visible]" as vaguely attacking.
+Understand "hit [something visible]" as vaguely attacking.
+Understand "kill [something visible]" as vaguely attacking.
+
+Check vaguely attacking:
+	Abide by the acceptable targets rules;
+	Let the weapon be a random carried thing;
+	If the weapon is nothing:
+		Say "You don't have anything you could attack [the noun] with!" instead;
+	Say "(with [the weapon])[command clarification break]";
+	Try attacking the noun with the weapon instead.
+
+Vaguely shooting is an action applying to one thing.
+Understand "shoot [something visible]" as vaguely shooting.
+
+Check vaguely shooting:
+	Abide by the acceptable targets rules;
+	If the player does not carry the super soaker, say "You don't have anything that you can shoot [the noun] with!" instead;
+	Try attacking the noun with the super soaker instead.
 
 Attacking it with is an action applying to two things.
 Understand "attack [something visible] with [something preferably held]" as attacking it with.
@@ -299,12 +337,9 @@ Understand "hit [something visible] with [something preferably held]" as attacki
 Understand "kill [something visible] with [something preferably held]" as attacking it with.
 
 Check attacking it with:
-	If the noun is a compared evil thing, say "[The noun] is definitely bad news, but dumping it in the furnace seems more likely to work than anything else you can come up with." instead;
-	If the noun is not a monster, say "[The noun] isn't the threat right now!" instead;
+	Abide by the acceptable targets rules;
 	If the second noun is not dangerous, say "Of all the weapons you might be able to lay your hands on, that doesn't seem like a particularly good one." instead;
-	if the actor is not carrying the second noun:
-		carry out the implicitly taking activity with the second noun;
-		if the actor is not carrying the second noun, stop the action;
+	if the actor is not carrying the second noun, say "But you're not holding [the second noun]!" instead.
 
 Does the player mean attacking something with something dangerous: it is likely.
 
@@ -315,7 +350,7 @@ Understand "shoot [something preferably held] at/on/onto [something visible]" as
 Understand "spray [something preferably held] at/on/onto [something visible]" as shooting it with (with nouns reversed).
 
 Check shooting it with:
-	If the second noun is not the super soaker, say "You can't shoot anything with that." instead.
+	If the second noun is not the super soaker, say "You can't shoot anything with that!" instead.
 	
 Carry out shooting it with:
 	Try attacking the noun with the super soaker instead.
@@ -468,7 +503,7 @@ Carry out attacking Paul-tentacles with the axe:
 	say "You bring the axe down on the nearest of the weird appendages, severing it cleanly from the Paul-thing's body. It shrieks and draws the other appendages back in. Then the whole thing begins to flow and melt, spreading out around the room into a weird, fleshy mass, Paul's spike-pierced head still floating in the middle.";
 	now Paul-tentacles is defeated;
 	now Paul-tentacles is nowhere;
-	now Paul-gelatinous is in Furnace Room;
+	now Paul-gelatinous is in the location;
 	stop the action.
 	
 Carry out attacking Paul-gelatinous with the super soaker:
@@ -483,7 +518,7 @@ Carry out attacking Paul-gelatinous with the cattle prod:
 	say "You drive the cattle prod into the fleshy mass and electricity arcs right across the room. Paul's head shrieks and starts spinning. The rest of the fleshy tendrils are sucked back inside as his head takes off upwards, his ears unfolding into torn, bloody wings that look nowhere near capable of supporting the weight of the demented head.";
 	now Paul-gelatinous is defeated;
 	now Paul-gelatinous is nowhere;
-	now Paul-flying is in Furnace Room;
+	now Paul-flying is in the location;
 	stop the action.
 
 Carry out attacking Paul-flying with the cattle prod:
@@ -497,9 +532,9 @@ Carry out attacking Paul-flying with the axe:
 Carry out attacking Paul-flying with the super soaker:
 	say "You draw a bead on the horrible flapping thing as it wobbles unsteadily in the air above you. Muttering a silent apology to the brother you apparently never had, you blast the entire remaining tank of the ghastly orange energy drink right into Paul's laughing face. The laughter turns to enraged screeches, followed by a wail of pain. Trailing sparks, the flying head spirals down to the ground and detonates in an explosion that forces you and Annie to dive to the floor.[paragraph break]Picking herself up, Annie mutters, 'Is that it?'[paragraph break]You nod unsteadily. 'We'd better hope so. We've got some untangling of our memories to do after this, anyway. I'd better start by working out if I even own this house.'";
 	end the story finally saying "You have survived".
-	
-Understand "help" as jumping.
+
+After printing the banner text, say "Type HELP for commands or ABOUT for further information."
 
 Abouting is an action out of world. Understand "about" or "credits" as abouting.
 
-Carry out abouting: Say "This is Release 2 of Monsters in the Basement by Adam Biltcliffe. The original version was written under a 4-hour development time limit for the La Petite Mort (English language) division of ECTOCOMP 2026, where it placed first among 36 entries. This version adds a small amount of additional text which had to be cut from the original plan for time limit reasons, tweaks some NPC behaviour and adds this ABOUT command.[paragraph break]Thanks to Drew Cook and Tabitha for testing and feedback."
+Carry out abouting: Say "This is Release 2 of Monsters in the Basement by Adam Biltcliffe. The original version was written under a 4-hour development time limit for the La Petite Mort (English language) division of ECTOCOMP 2026, where it placed first among 36 entries. This version adds a small amount of additional text which had to be cut from the original plan for time limit reasons, tweaks some NPC behaviour and command handling, and adds this ABOUT command.[paragraph break]Thanks to Drew Cook, Tabitha and Josh Grams for testing and feedback."
