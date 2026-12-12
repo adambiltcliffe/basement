@@ -1,8 +1,12 @@
 "Monsters in the Basement" by Adam Biltcliffe
 
+The release number is 2.
+
 Include Basic Screen Effects by Emily Short.
 
 Use unabbreviated object names.
+
+The set pronouns from items in room descriptions rule is not listed in any rulebook.
 
 The taking action has a thing called the prior burden.
 
